@@ -4,7 +4,7 @@
   const cta = document.querySelector('.pricing-cta');
   const browser = document.querySelector('.desktop-browser');
   const closeBrowser = browser?.querySelector('.browser-dot-close');
-  if (!section || !cards.length) return;
+  if (!section) return;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const rotations = [-9, 7, -5];
   const starts = [0, .18, .36];
