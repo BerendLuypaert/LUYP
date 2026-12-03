@@ -14,10 +14,9 @@
     const travel = Math.max(section.offsetHeight - window.innerHeight, 1);
     const rawProgress = (window.scrollY - sectionTop + window.innerHeight * .5) / travel;
     const progress = clamp(rawProgress, 0, 1);
-    // The desktop scene belongs to the transition out of the hero, so reveal it
-    // as soon as the pricing section enters the viewport instead of waiting
-    // until the end of the old pricing-card sequence.
-    const sceneProgress = clamp((window.scrollY - sectionTop) / Math.max(window.innerHeight * .55, 1), 0, 1);
+    // The desktop scene should be fully present as soon as the next section
+    // starts, rather than fading in over another scroll sequence.
+    const sceneProgress = window.scrollY > sectionTop ? 1 : 0;
     section.style.setProperty('--screen-exit', clamp((progress - .96) / .04, 0, 1));
     if (progress <= .01) browser?.classList.remove('is-closed');
     section.classList.toggle('scene-mode', sceneProgress > .05);
