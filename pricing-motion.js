@@ -7,6 +7,9 @@
   const aboutHotspot = document.querySelector('.desktop-icon-about');
   const aboutWindow = document.querySelector('.about-window');
   const closeAbout = aboutWindow?.querySelector('.about-window-close');
+  const faqHotspot = document.querySelector('.desktop-icon-faq');
+  const faqWindow = document.querySelector('.faq-window');
+  const closeFaq = faqWindow?.querySelector('.faq-window-close');
   if (!section) return;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const rotations = [-9, 7, -5];
@@ -59,9 +62,20 @@
     aboutWindow?.classList.remove('is-open');
     aboutWindow?.setAttribute('aria-hidden', 'true');
   });
+  faqHotspot?.addEventListener('click', () => {
+    faqWindow?.classList.add('is-open');
+    faqWindow?.setAttribute('aria-hidden', 'false');
+  });
+  closeFaq?.addEventListener('click', () => {
+    faqWindow?.classList.remove('is-open');
+    faqWindow?.setAttribute('aria-hidden', 'true');
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && aboutWindow?.classList.contains('is-open')) {
       closeAbout?.click();
+    }
+    if (event.key === 'Escape' && faqWindow?.classList.contains('is-open')) {
+      closeFaq?.click();
     }
   });
 
