@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=intro-mobile-1" />
   <link rel="stylesheet" href="services-motion.css?v=panther-hover-7" />
-  <link rel="stylesheet" href="pricing-motion.css?v=pricing-scene-early-1" />
+  <link rel="stylesheet" href="pricing-motion.css?v=about-window-1" />
 </head>
 <body>
   <div class="page-shell">
@@ -49,14 +49,47 @@
       </section>
 
       <section id="prijzen" class="pricing-section">
-        <div class="desktop-stage" aria-hidden="true">
+        <div class="desktop-stage">
           <div class="desktop-monitor">
             <div class="desktop-monitor-screen">
-              <div class="desktop-icon-hotspots" aria-hidden="true">
-                <span class="desktop-icon-hotspot desktop-icon-about" title="Over mij"></span>
+                <div class="desktop-icon-hotspots">
+                  <button class="desktop-icon-hotspot desktop-icon-about" type="button" title="Over mij" aria-label="Open Over mij"></button>
                 <span class="desktop-icon-hotspot desktop-icon-faq" title="FAQ"></span>
                 <span class="desktop-icon-hotspot desktop-icon-portfolio" title="Portfolio"></span>
               </div>
+                <article class="about-window" aria-hidden="true" aria-labelledby="about-window-title">
+                  <div class="about-window-bar">
+                    <button class="browser-dot browser-dot-close about-window-close" type="button" aria-label="Over mij sluiten"></button>
+                    <span class="browser-dot"></span><span class="browser-dot"></span>
+                    <strong>aboutme.html</strong>
+                  </div>
+                  <div class="about-window-content">
+                    <div class="about-window-kicker">LUYP / ABOUT ME</div>
+                    <div class="about-window-intro">
+                      <p class="about-window-number">01<br><span>persoonlijk</span></p>
+                      <div>
+                        <h2 id="about-window-title">Berend<br><em>Luypaert.</em></h2>
+                        <p class="about-window-lead">Digitale ervaringen met karakter, gebouwd vanuit een echt gesprek.</p>
+                      </div>
+                    </div>
+                    <div class="about-window-grid">
+                      <div>
+                        <p class="about-window-label">Mijn verhaal</p>
+                        <p>Ik startte LUYP vanuit één duidelijke overtuiging: beginnende bedrijven verdienen een digitale uitstraling die even sterk en uniek is als hun ambities. Ik help ondernemers om hun verhaal helder te vertellen, projecten op een eigen manier te tonen en online sneller gevonden te worden.</p>
+                        <p>Van een eerste idee tot een merk dat blijft hangen: ik denk mee, ontwerp met aandacht en zorg dat elk detail klopt.</p>
+                      </div>
+                      <div>
+                        <p class="about-window-label">Zo werk ik</p>
+                        <p>Je werkt rechtstreeks met mij samen. Via telefoon of persoonlijk bij jou in de buurt bespreken we wat je nodig hebt. Je mag open, professionele gesprekken verwachten en een uitvoering die zorgvuldig aansluit bij wat we samen afspreken.</p>
+                        <p class="about-window-note">Zonhoven · België</p>
+                      </div>
+                    </div>
+                    <div class="about-window-footer">
+                      <span>Multimedia · Grafisch ontwerp</span>
+                      <a href="https://www.bmastudio.be" target="_blank" rel="noreferrer">BMA studio ↗</a>
+                    </div>
+                  </div>
+                </article>
             </div>
           </div>
         </div>
@@ -71,6 +104,6 @@
   </div>
   <script src="script.js?v=scroll-reveal-2"></script>
   <script src="services-motion.js?v=panther-hover-2"></script>
-  <script src="pricing-motion.js?v=pricing-scene-direct-1"></script>
+  <script src="pricing-motion.js?v=about-window-1"></script>
 </body>
 </html>

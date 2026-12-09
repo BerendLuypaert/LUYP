@@ -4,6 +4,9 @@
   const cta = document.querySelector('.pricing-cta');
   const browser = document.querySelector('.desktop-browser');
   const closeBrowser = browser?.querySelector('.browser-dot-close');
+  const aboutHotspot = document.querySelector('.desktop-icon-about');
+  const aboutWindow = document.querySelector('.about-window');
+  const closeAbout = aboutWindow?.querySelector('.about-window-close');
   if (!section) return;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const rotations = [-9, 7, -5];
@@ -46,6 +49,20 @@
 
   closeBrowser?.addEventListener('click', () => {
     browser.classList.add('is-closed');
+  });
+
+  aboutHotspot?.addEventListener('click', () => {
+    aboutWindow?.classList.add('is-open');
+    aboutWindow?.setAttribute('aria-hidden', 'false');
+  });
+  closeAbout?.addEventListener('click', () => {
+    aboutWindow?.classList.remove('is-open');
+    aboutWindow?.setAttribute('aria-hidden', 'true');
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && aboutWindow?.classList.contains('is-open')) {
+      closeAbout?.click();
+    }
   });
 
   const line = document.querySelector('.pricing-cta-line');
