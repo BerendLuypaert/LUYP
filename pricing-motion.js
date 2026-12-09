@@ -23,7 +23,8 @@
     // The desktop scene should be fully present as soon as the next section
     // starts, rather than fading in over another scroll sequence.
     const sceneProgress = window.scrollY > sectionTop ? 1 : 0;
-    section.style.setProperty('--screen-exit', clamp((progress - .96) / .04, 0, 1));
+    // Keep the desktop scene in place for the whole section once it has arrived.
+    section.style.setProperty('--screen-exit', 0);
     if (progress <= .01) browser?.classList.remove('is-closed');
     section.classList.toggle('scene-mode', sceneProgress > .05);
     section.style.setProperty('--scene-opacity', sceneProgress);
