@@ -2,3 +2,6 @@
 .hero > :not(.hero-mark):not(.hero-footer).hero-device{position:absolute;top:105px;right:4%}
 @media(max-width:800px){.hero > :not(.hero-mark):not(.hero-footer).hero-device{position:relative;top:auto;right:auto;width:100%;height:310px;margin-top:28px;order:5}}
 @media(max-width:800px){.intro{min-height:125vh}.intro-stage{min-height:82vh}}
+.hero > .hero-devices-image{position:absolute!important;z-index:1!important;top:118px!important;right:2.5%!important;width:min(48vw,720px);height:auto;object-fit:contain;filter:drop-shadow(0 22px 26px rgba(17,17,15,.14));pointer-events:none}
+.hero h1,.hero-copy,.hero-actions{max-width:55%}
+@media(max-width:800px){.hero-devices-image{display:none}.hero h1,.hero-copy,.hero-actions{max-width:none}}
