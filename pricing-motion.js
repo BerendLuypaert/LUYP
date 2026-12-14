@@ -16,6 +16,7 @@
   const rebrandButton = portfolioWindow?.querySelector('.portfolio-case-button');
   const caseWindow = document.querySelector('.case-window');
   const closeCase = caseWindow?.querySelector('.case-window-close');
+  const mobileWindowTriggers = [...document.querySelectorAll('[data-open-window]')];
   const portfolioCarousel = portfolioWindow?.querySelector('.portfolio-carousel');
   const portfolioSlides = portfolioCarousel ? [...portfolioCarousel.querySelectorAll('.portfolio-slide')] : [];
   const portfolioPrev = portfolioCarousel?.querySelector('.portfolio-carousel-prev');
@@ -96,6 +97,14 @@
   closeCase?.addEventListener('click', () => {
     caseWindow?.classList.remove('is-open');
     caseWindow?.setAttribute('aria-hidden', 'true');
+  });
+  const mobileWindows = { about: aboutWindow, faq: faqWindow, portfolio: portfolioWindow };
+  mobileWindowTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const target = mobileWindows[trigger.dataset.openWindow];
+      target?.classList.add('is-open');
+      target?.setAttribute('aria-hidden', 'false');
+    });
   });
   if (portfolioCarousel && portfolioSlides.length) {
     let activeProject = 1;
