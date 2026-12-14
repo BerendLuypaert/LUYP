@@ -13,6 +13,10 @@
   const portfolioHotspot = document.querySelector('.desktop-icon-portfolio');
   const portfolioWindow = document.querySelector('.portfolio-window');
   const closePortfolio = portfolioWindow?.querySelector('.portfolio-window-close');
+  const portfolioCarousel = portfolioWindow?.querySelector('.portfolio-carousel');
+  const portfolioSlides = portfolioCarousel ? [...portfolioCarousel.querySelectorAll('.portfolio-slide')] : [];
+  const portfolioPrev = portfolioCarousel?.querySelector('.portfolio-carousel-prev');
+  const portfolioNext = portfolioCarousel?.querySelector('.portfolio-carousel-next');
   if (!section) return;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const rotations = [-9, 7, -5];
@@ -82,6 +86,28 @@
     portfolioWindow?.classList.remove('is-open');
     portfolioWindow?.setAttribute('aria-hidden', 'true');
   });
+  if (portfolioCarousel && portfolioSlides.length) {
+    let activeProject = 1;
+    const renderPortfolio = () => {
+      portfolioSlides.forEach((slide, index) => {
+        const offset = (index - activeProject + portfolioSlides.length) % portfolioSlides.length;
+        slide.classList.toggle('is-active', offset === 0);
+        slide.classList.toggle('is-prev', offset === portfolioSlides.length - 1);
+        slide.classList.toggle('is-next', offset === 1);
+        slide.classList.toggle('is-hidden', offset > 1 && offset < portfolioSlides.length - 1);
+      });
+      portfolioCarousel.dataset.activeProject = String(activeProject);
+    };
+    portfolioPrev?.addEventListener('click', () => {
+      activeProject = (activeProject + portfolioSlides.length - 1) % portfolioSlides.length;
+      renderPortfolio();
+    });
+    portfolioNext?.addEventListener('click', () => {
+      activeProject = (activeProject + 1) % portfolioSlides.length;
+      renderPortfolio();
+    });
+    renderPortfolio();
+  }
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && aboutWindow?.classList.contains('is-open')) {
       closeAbout?.click();

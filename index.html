@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=intro-mobile-1" />
   <link rel="stylesheet" href="services-motion.css?v=panther-hover-7" />
-  <link rel="stylesheet" href="pricing-motion.css?v=portfolio-preview-2" />
+  <link rel="stylesheet" href="pricing-motion.css?v=portfolio-carousel-1" />
 </head>
 <body>
   <div class="page-shell">
@@ -109,20 +109,31 @@
                     </div>
                     <section class="portfolio-category">
                       <div class="portfolio-category-heading"><p class="about-window-label">01 / Webdesign Portfolio</p><span>web</span></div>
-                      <div class="portfolio-project-grid">
-                        <a class="portfolio-project" href="https://moeskopsgevelwerken.be/" target="_blank" rel="noreferrer">
-                          <span class="portfolio-browser-preview"><span class="portfolio-browser-dots"><i></i><i></i><i></i></span><iframe src="https://moeskopsgevelwerken.be/" title="Preview Moeskops Gevelwerken" loading="lazy" tabindex="-1"></iframe></span>
-                          <span class="portfolio-project-meta"><span class="portfolio-project-number">01</span><span>Website ↗</span></span><strong>Moeskops Gevelwerken</strong>
-                        </a>
-                        <a class="portfolio-project" href="https://berendluypaert.github.io/Flipka/index.html" target="_blank" rel="noreferrer">
-                          <span class="portfolio-browser-preview"><span class="portfolio-browser-dots"><i></i><i></i><i></i></span><iframe src="https://berendluypaert.github.io/Flipka/index.html" title="Preview Flipka" loading="lazy" tabindex="-1"></iframe></span>
-                          <span class="portfolio-project-meta"><span class="portfolio-project-number">02</span><span>Website ↗</span></span><strong>Flipka</strong>
-                        </a>
-                        <a class="portfolio-project" href="https://sunplanet-heusden.be/" target="_blank" rel="noreferrer">
-                          <span class="portfolio-browser-preview"><span class="portfolio-browser-dots"><i></i><i></i><i></i></span><iframe src="https://sunplanet-heusden.be/" title="Preview Sun Planet" loading="lazy" tabindex="-1"></iframe></span>
-                          <span class="portfolio-project-meta"><span class="portfolio-project-number">03</span><span>Website ↗</span></span><strong>Sun Planet</strong>
-                        </a>
+                      <div class="portfolio-carousel" data-active-project="1">
+                        <button class="portfolio-carousel-arrow portfolio-carousel-prev" type="button" aria-label="Vorige case">←</button>
+                        <div class="portfolio-carousel-viewport">
+                          <article class="portfolio-slide" data-project-index="0">
+                            <span class="portfolio-browser-preview"><span class="portfolio-browser-dots"><i></i><i></i><i></i></span><iframe src="https://moeskopsgevelwerken.be/" title="Live preview Moeskops Gevelwerken" loading="lazy" tabindex="-1"></iframe></span>
+                            <div class="portfolio-slide-meta"><span>01 / Webdesign</span><a href="https://moeskopsgevelwerken.be/" target="_blank" rel="noreferrer">Open website ↗</a></div>
+                            <h3>Moeskops Gevelwerken</h3>
+                            <p>Voor Moeskops Gevelwerken vertaalde ik de manier van werken naar een website die vertrouwen uitstraalt. Ik keek naar het bedrijf, de diensten en de doelgroep en bouwde daar een heldere ervaring rond, met meerdere animaties die de website levendiger maken zonder de inhoud te overschaduwen.</p>
+                          </article>
+                          <article class="portfolio-slide is-active" data-project-index="1">
+                            <span class="portfolio-browser-preview"><span class="portfolio-browser-dots"><i></i><i></i><i></i></span><iframe src="https://berendluypaert.github.io/Flipka/index.html" title="Live preview Flipka" loading="lazy" tabindex="-1"></iframe></span>
+                            <div class="portfolio-slide-meta"><span>02 / Webdesign</span><a href="https://berendluypaert.github.io/Flipka/index.html" target="_blank" rel="noreferrer">Open website ↗</a></div>
+                            <h3>Flipka</h3>
+                            <p>Voor Flipka vertrok ik vanuit de bestaande stijl en website. Ik behield de herkenbaarheid, breidde die uit met nieuwe designs en voegde animaties toe die de inhoud sterker laten binnenkomen. Zo groeide de bestaande basis door tot een meer uitgesproken en samenhangende digitale ervaring.</p>
+                          </article>
+                          <article class="portfolio-slide" data-project-index="2">
+                            <span class="portfolio-browser-preview"><span class="portfolio-browser-dots"><i></i><i></i><i></i></span><iframe src="https://sunplanet-heusden.be/" title="Live preview Sun Planet" loading="lazy" tabindex="-1"></iframe></span>
+                            <div class="portfolio-slide-meta"><span>03 / Webdesign</span><a href="https://sunplanet-heusden.be/" target="_blank" rel="noreferrer">Open website ↗</a></div>
+                            <h3>Sun Planet</h3>
+                            <p>Voor Sun Planet werden de kleuren en beelden bewust gekozen samen met de eigenaar. Die basis heb ik uitgewerkt tot een verzorgde website, met kleine gerichte aanpassingen die de inhoud duidelijker maken en de uitstraling professioneler laten aanvoelen.</p>
+                          </article>
+                        </div>
+                        <button class="portfolio-carousel-arrow portfolio-carousel-next" type="button" aria-label="Volgende case">→</button>
                       </div>
+                      <p class="portfolio-process-note"><strong>Elke case start met een 1-op-1 gesprek.</strong> We bespreken de werking, wensen en verwachtingen, maken duidelijke afspraken en werken met een transparante prijs. Zo weet je vooraf waar je aan toe bent en bouwen we samen naar een resultaat dat klopt.</p>
                     </section>
                     <section class="portfolio-category portfolio-coming-soon">
                       <div class="portfolio-category-heading"><p class="about-window-label">02 / Logo Ontwerp</p><span>identity</span></div>
@@ -209,6 +220,6 @@
   </div>
   <script src="script.js?v=scroll-reveal-2"></script>
   <script src="services-motion.js?v=panther-hover-2"></script>
-  <script src="pricing-motion.js?v=portfolio-window-1"></script>
+  <script src="pricing-motion.js?v=portfolio-carousel-1"></script>
 </body>
 </html>
