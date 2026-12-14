@@ -66,3 +66,15 @@
   .mobile-fake-talk{margin-top:55px;padding:24px 18px 26px;background:#e8d5bb}.mobile-fake-talk p{margin:0 0 30px;font:600 37px/.9 'Space Grotesk',sans-serif;letter-spacing:-.08em}.mobile-fake-talk em{font-style:normal;color:#75604b}.mobile-fake-talk a{display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid #11110f;color:#11110f;text-decoration:none;font:600 11px/1 'DM Sans',sans-serif}.mobile-fake-talk a span{font-size:18px}
   .mobile-fake-footer{display:flex;justify-content:space-between;gap:15px;padding:24px 0 10px;color:#75604b;font:600 8px/1.3 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}
 }
+.ui-arrow{position:relative;display:inline-block;width:15px;height:15px;flex:0 0 15px;line-height:0;color:currentColor;vertical-align:middle}.ui-arrow::before{content:'';position:absolute;right:1px;top:2px;width:8px;height:8px;border-top:1.7px solid currentColor;border-right:1.7px solid currentColor}.ui-arrow::after{content:'';position:absolute;left:1px;right:1px;top:7px;height:1.7px;background:currentColor}.ui-arrow-left{transform:rotate(180deg)}.ui-arrow-down{transform:rotate(90deg)}.ui-arrow-up{transform:rotate(-90deg)}.ui-arrow-diagonal::before{right:1px;top:1px}.ui-arrow-diagonal::after{left:1px;top:9px;width:13px;right:auto;transform:rotate(-45deg);transform-origin:right center}
+@media(max-width:800px){
+  .logo-loader-video{display:none!important}
+  .logo-crop::after{content:'';position:absolute;inset:0;background:url('Minimalistisch LUYP-pantherlogo.png') center/contain no-repeat;animation:mobile-logo-float 2.8s ease-in-out infinite}
+  @keyframes mobile-logo-float{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.05) rotate(-2deg)}}
+  .site-header{position:relative;z-index:60}
+  .menu-toggle{position:relative;z-index:62}
+  .nav{position:fixed!important;top:76px!important;left:0!important;right:0!important;z-index:61!important;display:none;padding:24px 22px 28px!important;background:rgba(251,250,248,.98)!important;border-bottom:1px solid rgba(17,17,15,.18);box-shadow:0 18px 34px rgba(17,17,15,.16)!important}
+  .nav.open{display:flex!important}.nav a{display:block;width:100%;padding:13px 0;color:var(--ink)!important;font-size:17px}.nav a:not(.portal-link):after{bottom:4px}.nav .portal-link{width:100%;margin-top:7px;padding:13px 14px;background:#11110f;color:#f5f2ed!important;border-color:#11110f}
+  .hero > *{animation:none!important;opacity:1!important;visibility:visible!important;transform:none!important}
+  .mobile-back-top{position:fixed;right:16px;bottom:16px;z-index:8;display:flex;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid rgba(17,17,15,.3);border-radius:50%;background:#11110f;color:#f5f2ed;box-shadow:0 10px 24px rgba(17,17,15,.2);cursor:pointer}.mobile-back-top .ui-arrow{transform:rotate(-90deg)}
+}

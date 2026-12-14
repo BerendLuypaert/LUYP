@@ -17,6 +17,8 @@
   const caseWindow = document.querySelector('.case-window');
   const closeCase = caseWindow?.querySelector('.case-window-close');
   const mobileWindowTriggers = [...document.querySelectorAll('[data-open-window]')];
+  const mobileFakeSite = document.querySelector('.mobile-fake-site');
+  const mobileBackTop = document.querySelector('.mobile-back-top');
   const portfolioCarousel = portfolioWindow?.querySelector('.portfolio-carousel');
   const portfolioSlides = portfolioCarousel ? [...portfolioCarousel.querySelectorAll('.portfolio-slide')] : [];
   const portfolioPrev = portfolioCarousel?.querySelector('.portfolio-carousel-prev');
@@ -105,6 +107,9 @@
       target?.classList.add('is-open');
       target?.setAttribute('aria-hidden', 'false');
     });
+  });
+  mobileBackTop?.addEventListener('click', () => {
+    mobileFakeSite?.scrollTo({top: 0, behavior: 'smooth'});
   });
   if (portfolioCarousel && portfolioSlides.length) {
     let activeProject = 1;
