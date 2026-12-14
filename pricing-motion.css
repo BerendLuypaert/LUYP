@@ -95,4 +95,8 @@
   .about-window-bar{height:42px;min-height:42px;flex:0 0 42px;padding:0 14px;position:relative}
   .about-window-content{height:calc(100% - 42px);max-height:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:28px 20px 46px}
   .portfolio-window-content,.faq-window-content,.case-window-content{padding-bottom:70px}
+  .portfolio-window .portfolio-carousel-viewport{min-height:485px;overflow:visible}
+  .portfolio-window .portfolio-slide.is-active{visibility:visible;opacity:1!important}
+  .portfolio-window .portfolio-slide.is-active .portfolio-browser-preview{display:block!important;visibility:visible!important;opacity:1!important;height:clamp(180px,46vw,230px);min-height:180px}
+  .portfolio-window .portfolio-slide.is-active .portfolio-browser-preview iframe{display:block!important;visibility:visible!important;opacity:1!important;width:100%;height:100%;transform:none;pointer-events:auto!important}
 }
