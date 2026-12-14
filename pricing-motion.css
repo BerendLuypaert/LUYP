@@ -78,3 +78,13 @@
   .hero > *{animation:none!important;opacity:1!important;visibility:visible!important;transform:none!important}
   .mobile-back-top{position:fixed;right:16px;bottom:16px;z-index:8;display:flex;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid rgba(17,17,15,.3);border-radius:50%;background:#11110f;color:#f5f2ed;box-shadow:0 10px 24px rgba(17,17,15,.2);cursor:pointer}.mobile-back-top .ui-arrow{transform:rotate(-90deg)}
 }
+@media(max-width:800px){
+  /* Mobile is one continuous page: no scene-loading or sticky transition. */
+  .pricing-section{min-height:0!important;height:auto!important;overflow:visible!important}
+  .desktop-stage{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;height:auto!important;min-height:0!important;margin:0!important;opacity:1!important;pointer-events:auto!important;overflow:visible!important}
+  .desktop-monitor{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;transform:none!important}
+  .desktop-monitor-screen{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important;min-height:100vh!important;overflow:visible!important;transform:none!important}
+  .mobile-fake-site{position:relative!important;inset:auto!important;min-height:100vh;overflow:visible!important}
+  .about-window{position:fixed!important}
+}
+.ui-arrow::before{left:0;right:auto;top:2px;width:15px;height:11px;border:0;background:currentColor;clip-path:polygon(0 42%,68% 42%,68% 0,100% 50%,68% 100%,68% 58%,0 58%)}.ui-arrow::after{display:none}.ui-arrow-diagonal{transform:rotate(-45deg)}.ui-arrow-diagonal::before{left:0;right:auto;top:2px}
