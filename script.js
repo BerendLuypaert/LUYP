@@ -1,5 +1,12 @@
 const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.nav');if(toggle){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',open)})}
 
+const mobileLogoVideo=document.querySelector('.logo-loader-video');
+if(mobileLogoVideo&&window.matchMedia('(max-width:800px)').matches){
+  const startMobileLogo=()=>{mobileLogoVideo.muted=true;mobileLogoVideo.setAttribute('muted','');mobileLogoVideo.setAttribute('playsinline','');const playAttempt=mobileLogoVideo.play();if(playAttempt?.catch)playAttempt.catch(()=>{});};
+  startMobileLogo();
+  document.addEventListener('touchstart',startMobileLogo,{once:true,passive:true});
+}
+
 const revealSection=document.querySelector('.intro');
 const revealTitle=document.querySelector('.reveal-title');
 

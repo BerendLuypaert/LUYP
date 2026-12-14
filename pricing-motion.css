@@ -68,10 +68,9 @@
 }
 .ui-arrow{position:relative;display:inline-block;width:15px;height:15px;flex:0 0 15px;line-height:0;color:currentColor;vertical-align:middle}.ui-arrow::before{content:'';position:absolute;right:1px;top:2px;width:8px;height:8px;border-top:1.7px solid currentColor;border-right:1.7px solid currentColor}.ui-arrow::after{content:'';position:absolute;left:1px;right:1px;top:7px;height:1.7px;background:currentColor}.ui-arrow-left{transform:rotate(180deg)}.ui-arrow-down{transform:rotate(90deg)}.ui-arrow-up{transform:rotate(-90deg)}.ui-arrow-diagonal::before{right:1px;top:1px}.ui-arrow-diagonal::after{left:1px;top:9px;width:13px;right:auto;transform:rotate(-45deg);transform-origin:right center}
 @media(max-width:800px){
-  .logo-loader-video{display:none!important}
+  .logo-loader-video{display:block!important;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
   .brand{width:146px;height:60px}
-  .logo-crop::after{content:'';position:absolute;inset:0;background:url('Minimalistisch LUYP-pantherlogo.png') center/auto 240% no-repeat;animation:mobile-logo-float 2.2s ease-in-out infinite;transform-origin:center}
-  @keyframes mobile-logo-float{0%,100%{transform:translate3d(0,0,0) scale(1) rotate(0)}50%{transform:translate3d(2px,-2px,0) scale(1.1) rotate(-3deg)}}
+  .logo-crop::after{display:none}
   .site-header{position:relative;z-index:60}
   .menu-toggle{position:relative;z-index:62}
   .nav{position:fixed!important;top:76px!important;left:0!important;right:0!important;z-index:61!important;display:none;padding:24px 22px 28px!important;background:rgba(251,250,248,.98)!important;border-bottom:1px solid rgba(17,17,15,.18);box-shadow:0 18px 34px rgba(17,17,15,.16)!important}
