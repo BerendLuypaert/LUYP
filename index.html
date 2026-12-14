@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=intro-mobile-1" />
   <link rel="stylesheet" href="services-motion.css?v=panther-hover-7" />
-  <link rel="stylesheet" href="pricing-motion.css?v=desktop-fullscreen-1" />
+  <link rel="stylesheet" href="pricing-motion.css?v=portfolio-window-1" />
 </head>
 <body>
   <div class="page-shell">
@@ -55,7 +55,7 @@
                 <div class="desktop-icon-hotspots">
                   <button class="desktop-icon-hotspot desktop-icon-about" type="button" title="Over mij" aria-label="Open Over mij"></button>
                 <button class="desktop-icon-hotspot desktop-icon-faq" type="button" title="FAQ" aria-label="Open FAQ"></button>
-                <span class="desktop-icon-hotspot desktop-icon-portfolio" title="Portfolio"></span>
+                <button class="desktop-icon-hotspot desktop-icon-portfolio" type="button" title="Portfolio" aria-label="Open Portfolio"></button>
               </div>
                 <article class="about-window" aria-hidden="true" aria-labelledby="about-window-title">
                   <div class="about-window-bar">
@@ -90,6 +90,47 @@
                       <span>Multimedia afgerond · Grafisch ontwerp in opleiding</span>
                       <span>BMA studio · eerdere ervaring</span>
                     </div>
+                  </div>
+                </article>
+                <article class="about-window portfolio-window" aria-hidden="true" aria-labelledby="portfolio-window-title">
+                  <div class="about-window-bar">
+                    <button class="browser-dot browser-dot-close portfolio-window-close" type="button" aria-label="Portfolio sluiten"></button>
+                    <span class="browser-dot"></span><span class="browser-dot"></span>
+                    <strong>portfolio.html</strong>
+                  </div>
+                  <div class="about-window-content portfolio-window-content">
+                    <div class="about-window-kicker">LUYP / PORTFOLIO</div>
+                    <div class="portfolio-window-heading">
+                      <p class="about-window-number">03<br><span>selected work</span></p>
+                      <div>
+                        <h2 id="portfolio-window-title">Werk met<br><em>karakter.</em></h2>
+                        <p class="about-window-lead">Een selectie digitale ervaringen, identiteiten en ideeën die samen vorm kregen.</p>
+                      </div>
+                    </div>
+                    <section class="portfolio-category">
+                      <div class="portfolio-category-heading"><p class="about-window-label">01 / Webdesign Portfolio</p><span>web</span></div>
+                      <div class="portfolio-project-grid">
+                        <a class="portfolio-project" href="https://moeskopsgevelwerken.be/" target="_blank" rel="noreferrer">
+                          <span class="portfolio-project-number">01</span><strong>Moeskops Gevelwerken</strong><span>Website ↗</span>
+                        </a>
+                        <a class="portfolio-project" href="https://berendluypaert.github.io/Flipka/index.html" target="_blank" rel="noreferrer">
+                          <span class="portfolio-project-number">02</span><strong>Flipka</strong><span>Website ↗</span>
+                        </a>
+                        <a class="portfolio-project" href="https://sunplanet-heusden.be/" target="_blank" rel="noreferrer">
+                          <span class="portfolio-project-number">03</span><strong>Sun Planet</strong><span>Website ↗</span>
+                        </a>
+                      </div>
+                    </section>
+                    <section class="portfolio-category portfolio-coming-soon">
+                      <div class="portfolio-category-heading"><p class="about-window-label">02 / Logo Ontwerp</p><span>identity</span></div>
+                      <p>Logo’s met karakter die een merk herkenbaar maken en de basis vormen van een sterke visuele identiteit.</p>
+                      <small>Nieuwe projecten binnenkort</small>
+                    </section>
+                    <section class="portfolio-category portfolio-coming-soon">
+                      <div class="portfolio-category-heading"><p class="about-window-label">03 / Rebranding</p><span>direction</span></div>
+                      <p>Een volledige nieuwe richting voor bedrijven die willen groeien, scherper naar buiten willen komen en beter bij hun ambities willen passen.</p>
+                      <small>Nieuwe projecten binnenkort</small>
+                    </section>
                   </div>
                 </article>
                 <article class="about-window faq-window" aria-hidden="true" aria-labelledby="faq-window-title">
@@ -165,6 +206,6 @@
   </div>
   <script src="script.js?v=scroll-reveal-2"></script>
   <script src="services-motion.js?v=panther-hover-2"></script>
-  <script src="pricing-motion.js?v=faq-window-4"></script>
+  <script src="pricing-motion.js?v=portfolio-window-1"></script>
 </body>
 </html>

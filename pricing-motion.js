@@ -10,6 +10,9 @@
   const faqHotspot = document.querySelector('.desktop-icon-faq');
   const faqWindow = document.querySelector('.faq-window');
   const closeFaq = faqWindow?.querySelector('.faq-window-close');
+  const portfolioHotspot = document.querySelector('.desktop-icon-portfolio');
+  const portfolioWindow = document.querySelector('.portfolio-window');
+  const closePortfolio = portfolioWindow?.querySelector('.portfolio-window-close');
   if (!section) return;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const rotations = [-9, 7, -5];
@@ -71,12 +74,23 @@
     faqWindow?.classList.remove('is-open');
     faqWindow?.setAttribute('aria-hidden', 'true');
   });
+  portfolioHotspot?.addEventListener('click', () => {
+    portfolioWindow?.classList.add('is-open');
+    portfolioWindow?.setAttribute('aria-hidden', 'false');
+  });
+  closePortfolio?.addEventListener('click', () => {
+    portfolioWindow?.classList.remove('is-open');
+    portfolioWindow?.setAttribute('aria-hidden', 'true');
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && aboutWindow?.classList.contains('is-open')) {
       closeAbout?.click();
     }
     if (event.key === 'Escape' && faqWindow?.classList.contains('is-open')) {
       closeFaq?.click();
+    }
+    if (event.key === 'Escape' && portfolioWindow?.classList.contains('is-open')) {
+      closePortfolio?.click();
     }
   });
 
