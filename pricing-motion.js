@@ -13,6 +13,9 @@
   const portfolioHotspot = document.querySelector('.desktop-icon-portfolio');
   const portfolioWindow = document.querySelector('.portfolio-window');
   const closePortfolio = portfolioWindow?.querySelector('.portfolio-window-close');
+  const rebrandButton = portfolioWindow?.querySelector('.portfolio-case-button');
+  const caseWindow = document.querySelector('.case-window');
+  const closeCase = caseWindow?.querySelector('.case-window-close');
   const portfolioCarousel = portfolioWindow?.querySelector('.portfolio-carousel');
   const portfolioSlides = portfolioCarousel ? [...portfolioCarousel.querySelectorAll('.portfolio-slide')] : [];
   const portfolioPrev = portfolioCarousel?.querySelector('.portfolio-carousel-prev');
@@ -86,6 +89,14 @@
     portfolioWindow?.classList.remove('is-open');
     portfolioWindow?.setAttribute('aria-hidden', 'true');
   });
+  rebrandButton?.addEventListener('click', () => {
+    caseWindow?.classList.add('is-open');
+    caseWindow?.setAttribute('aria-hidden', 'false');
+  });
+  closeCase?.addEventListener('click', () => {
+    caseWindow?.classList.remove('is-open');
+    caseWindow?.setAttribute('aria-hidden', 'true');
+  });
   if (portfolioCarousel && portfolioSlides.length) {
     let activeProject = 1;
     const renderPortfolio = () => {
@@ -117,6 +128,9 @@
     }
     if (event.key === 'Escape' && portfolioWindow?.classList.contains('is-open')) {
       closePortfolio?.click();
+    }
+    if (event.key === 'Escape' && caseWindow?.classList.contains('is-open')) {
+      closeCase?.click();
     }
   });
 
