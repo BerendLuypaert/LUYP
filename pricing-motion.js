@@ -93,8 +93,10 @@
   portfolioNavLink?.addEventListener('click', (event) => {
     if (!window.matchMedia('(min-width: 801px)').matches) return;
     event.preventDefault();
-    document.querySelector('#prijzen')?.scrollIntoView({behavior: 'smooth', block: 'start'});
-    window.setTimeout(openPortfolioWindow, 450);
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    const targetY = Math.max(sectionTop + 2, window.scrollY);
+    window.scrollTo({top: targetY, behavior: 'smooth'});
+    window.setTimeout(openPortfolioWindow, 850);
   });
   closePortfolio?.addEventListener('click', () => {
     portfolioWindow?.classList.remove('is-open');
