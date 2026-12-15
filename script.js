@@ -9,26 +9,22 @@ if(mobileLogoVideo&&window.matchMedia('(max-width:800px)').matches){
 
 const contactForm=document.querySelector('#contact-form');
 if(contactForm){
-  contactForm.addEventListener('submit',(event)=>{
+  contactForm.addEventListener('submit',async(event)=>{
     event.preventDefault();
-    const formData=new FormData(contactForm);
-    const services=[...contactForm.querySelectorAll('input[name="services"]:checked')].map((input)=>input.value).join(', ')||'Niet ingevuld';
-    const subject=`Nieuw project via LUYP — ${formData.get('name')||'nieuwe aanvraag'}`;
-    const body=[
-      `Naam: ${formData.get('name')||''}`,
-      `Bedrijfsnaam: ${formData.get('company')||'Niet ingevuld'}`,
-      `E-mailadres: ${formData.get('email')||''}`,
-      `Telefoonnummer: ${formData.get('phone')||'Niet ingevuld'}`,
-      `Gezocht naar: ${services}`,
-      `Geschat budget: ${formData.get('budget')||'Niet ingevuld'}`,
-      `Gewenste deadline: ${formData.get('deadline')||'Niet ingevuld'}`,
-      '',
-      'Projectomschrijving:',
-      `${formData.get('message')||''}`
-    ].join('\n');
     const status=contactForm.querySelector('.contact-form-status');
-    if(status) status.textContent='Je mailapp wordt geopend met je aanvraag ingevuld.';
-    window.location.href=`mailto:luypdesign@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const submitButton=contactForm.querySelector('button[type="submit"]');
+    if(status) status.textContent='Je aanvraag wordt verstuurd…';
+    if(submitButton){submitButton.disabled=true;submitButton.setAttribute('aria-busy','true');}
+    try{
+      const response=await fetch(contactForm.action,{method:'POST',body:new FormData(contactForm),headers:{Accept:'application/json'}});
+      if(!response.ok) throw new Error('Formspree request failed');
+      contactForm.reset();
+      if(status) status.textContent='Bedankt — je aanvraag is goed aangekomen. Ik neem zo snel mogelijk contact met je op.';
+    }catch(error){
+      if(status) status.textContent='Er ging iets mis bij het versturen. Probeer opnieuw of mail rechtstreeks naar luypdesign@gmail.com.';
+    }finally{
+      if(submitButton){submitButton.disabled=false;submitButton.removeAttribute('aria-busy');}
+    }
   });
 }
 
