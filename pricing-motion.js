@@ -20,6 +20,7 @@
   const mobileFakeSite = document.querySelector('.mobile-fake-site');
   const mobileBackTop = document.querySelector('.mobile-back-top');
   const portfolioNavLink = document.querySelector('.nav a[href="#portfolio"]');
+  const aboutNavLink = document.querySelector('.nav a[href="#over-mij"]');
   const portfolioCarousel = portfolioWindow?.querySelector('.portfolio-carousel');
   const portfolioSlides = portfolioCarousel ? [...portfolioCarousel.querySelectorAll('.portfolio-slide')] : [];
   const portfolioPrev = portfolioCarousel?.querySelector('.portfolio-carousel-prev');
@@ -69,9 +70,18 @@
     browser.classList.add('is-closed');
   });
 
-  aboutHotspot?.addEventListener('click', () => {
+  const openAboutWindow = () => {
     aboutWindow?.classList.add('is-open');
     aboutWindow?.setAttribute('aria-hidden', 'false');
+  };
+  aboutHotspot?.addEventListener('click', openAboutWindow);
+  aboutNavLink?.addEventListener('click', (event) => {
+    if (!window.matchMedia('(min-width: 801px)').matches) return;
+    event.preventDefault();
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    const targetY = Math.max(sectionTop + 140, window.scrollY);
+    window.scrollTo({top: targetY, behavior: 'smooth'});
+    window.setTimeout(openAboutWindow, 850);
   });
   closeAbout?.addEventListener('click', () => {
     aboutWindow?.classList.remove('is-open');
