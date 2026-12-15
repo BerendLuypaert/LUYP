@@ -94,7 +94,7 @@
     if (!window.matchMedia('(min-width: 801px)').matches) return;
     event.preventDefault();
     const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-    const targetY = Math.max(sectionTop + 72, window.scrollY);
+    const targetY = Math.max(sectionTop + 140, window.scrollY);
     window.scrollTo({top: targetY, behavior: 'smooth'});
     window.setTimeout(openPortfolioWindow, 850);
   });
