@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="styles.css?v=desktop-hero-device-2" />
   <link rel="stylesheet" href="services-motion.css?v=panther-hover-7" />
   <link rel="stylesheet" href="pricing-motion.css?v=mobile-tabs-window-1" />
+  <link rel="stylesheet" href="contact.css?v=contact-1" />
 </head>
 <body>
   <div class="page-shell">
@@ -43,7 +44,7 @@
         <p class="hero-copy">Wij maken digitale ervaringen die helemaal bij jou passen.</p>
         <div class="hero-actions">
           <a class="button button-dark" href="#portfolio">Bekijk het werk <span class="ui-arrow ui-arrow-right" aria-hidden="true"></span></a>
-          <a class="button button-outline" href="mailto:berendluypaert@gmail.com?subject=Gesprek%20aanvragen%20met%20LUYP">Start een gesprek</a>
+          <a class="button button-outline" href="mailto:luypdesign@gmail.com?subject=Gesprek%20aanvragen%20met%20LUYP">Start een gesprek</a>
         </div>
         <div class="mobile-hero-scroll"><span class="ui-arrow ui-arrow-down" aria-hidden="true"></span><span>Ontdek wat ik voor jouw bedrijf kan betekenen</span></div>
         <div class="hero-footer"><span>Zonhoven · België</span><span>Scroll om te ontdekken <b class="ui-arrow ui-arrow-down" aria-hidden="true"></b></span><span>© 2026 LUYP</span></div>
@@ -66,7 +67,7 @@
                     <p class="mobile-fake-lead">Een selectie websites, merken en ideeën die helder voelen en blijven hangen.</p>
                     <div class="mobile-fake-actions">
                       <button type="button" data-open-window="portfolio">Bekijk projecten <span class="ui-arrow ui-arrow-diagonal" aria-hidden="true"></span></button>
-                      <a href="mailto:berendluypaert@gmail.com?subject=Gesprek%20aanvragen%20met%20LUYP">Start een gesprek <span class="ui-arrow ui-arrow-right" aria-hidden="true"></span></a>
+                      <a href="mailto:luypdesign@gmail.com?subject=Gesprek%20aanvragen%20met%20LUYP">Start een gesprek <span class="ui-arrow ui-arrow-right" aria-hidden="true"></span></a>
                     </div>
                     <div class="mobile-fake-line"><span></span></div>
                     <section class="mobile-fake-project">
@@ -88,7 +89,7 @@
                     </section>
                     <section class="mobile-fake-talk">
                       <p>Een goed idee?<br><em>Let's talk.</em></p>
-                      <a href="mailto:berendluypaert@gmail.com?subject=Gesprek%20aanvragen%20met%20LUYP">Plan een gesprek <span class="ui-arrow ui-arrow-diagonal" aria-hidden="true"></span></a>
+                      <a href="mailto:luypdesign@gmail.com?subject=Gesprek%20aanvragen%20met%20LUYP">Plan een gesprek <span class="ui-arrow ui-arrow-diagonal" aria-hidden="true"></span></a>
                     </section>
                   </main>
                   <footer class="mobile-fake-footer"><span>LUYP — Digital design with character.</span><span>© 2026</span></footer>
@@ -279,9 +280,47 @@
       </section>
       <div class="pricing-cta">
         <p>Klaar om je bedrijf sterker neer te zetten? Zie het als een eerste date. We maken rustig kennis, zonder verplichtingen. Geen zorgen, de rekening is voor ons.</p>
-        <div class="pricing-cta-line"><a class="pricing-cta-circle" href="mailto:berendluypaert@gmail.com?subject=Gesprek%20aanvragen%20met%20LUYP">LET’S TALK</a></div>
+        <div class="pricing-cta-line"><a class="pricing-cta-circle" href="mailto:luypdesign@gmail.com?subject=Gesprek%20aanvragen%20met%20LUYP">LET’S TALK</a></div>
       </div>
       <section id="over-mij" class="statement"><p>Design is geen decoratie.<br><em>Het is richting.</em></p><a class="button button-light" href="#over-mij">Meer over LUYP <span class="ui-arrow ui-arrow-right" aria-hidden="true"></span></a></section>
+      <section id="contact" class="contact-section">
+        <div class="contact-intro">
+          <p class="contact-kicker">03 · Contact</p>
+          <h2>Samen iets <em>sterks</em> neerzetten?</h2>
+          <p class="contact-lead">Of je nu een onderneming start, je merk wil vernieuwen of een nieuwe website nodig hebt. Vertel me over jouw plannen.</p>
+          <a class="contact-email" href="mailto:luypdesign@gmail.com">luypdesign@gmail.com <span class="ui-arrow ui-arrow-diagonal" aria-hidden="true"></span></a>
+        </div>
+        <div class="contact-form-panel">
+          <p class="contact-form-kicker">2. Contactformulier</p>
+          <h3>Vertel me over jouw project.</h3>
+          <form id="contact-form" class="contact-form">
+            <div class="contact-form-grid">
+              <label>Naam *<input name="name" type="text" autocomplete="name" required /></label>
+              <label>Bedrijfsnaam<input name="company" type="text" autocomplete="organization" /></label>
+              <label>E-mailadres *<input name="email" type="email" autocomplete="email" required /></label>
+              <label>Telefoonnummer<input name="phone" type="tel" autocomplete="tel" /></label>
+            </div>
+            <fieldset>
+              <legend>Waar ben je naar op zoek?</legend>
+              <div class="contact-options">
+                <label><input name="services" type="checkbox" value="Volledige branding" /> Volledige branding</label>
+                <label><input name="services" type="checkbox" value="Rebranding" /> Rebranding</label>
+                <label><input name="services" type="checkbox" value="Logo-ontwerp" /> Logo-ontwerp</label>
+                <label><input name="services" type="checkbox" value="Webdesign" /> Webdesign</label>
+                <label><input name="services" type="checkbox" value="Branding + website" /> Branding + website</label>
+                <label><input name="services" type="checkbox" value="Andere" /> Andere</label>
+              </div>
+            </fieldset>
+            <div class="contact-form-grid">
+              <label>Geschat budget<select name="budget"><option value="">Kies een optie</option><option>Minder dan €500</option><option>€500 – €1.000</option><option>€1.000 – €2.500</option><option>€2.500+</option><option>Nog niet bepaald</option></select></label>
+              <label>Gewenste deadline<input name="deadline" type="text" placeholder="Bijv. september 2027" /></label>
+            </div>
+            <label>Vertel me meer over jouw project *<textarea name="message" rows="6" required></textarea></label>
+            <div class="contact-submit-row"><button class="button button-dark" type="submit">Start jouw project <span class="ui-arrow ui-arrow-right" aria-hidden="true"></span></button><span>Vrijblijvend kennismaken, zonder verplichtingen.</span></div>
+            <p class="contact-form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
     </main>
     <footer class="site-footer"><span>LUYP — Digital design with character.</span><span>Instagram &nbsp;·&nbsp; LinkedIn</span></footer>
   </div>

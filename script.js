@@ -7,6 +7,31 @@ if(mobileLogoVideo&&window.matchMedia('(max-width:800px)').matches){
   document.addEventListener('touchstart',startMobileLogo,{once:true,passive:true});
 }
 
+const contactForm=document.querySelector('#contact-form');
+if(contactForm){
+  contactForm.addEventListener('submit',(event)=>{
+    event.preventDefault();
+    const formData=new FormData(contactForm);
+    const services=[...contactForm.querySelectorAll('input[name="services"]:checked')].map((input)=>input.value).join(', ')||'Niet ingevuld';
+    const subject=`Nieuw project via LUYP — ${formData.get('name')||'nieuwe aanvraag'}`;
+    const body=[
+      `Naam: ${formData.get('name')||''}`,
+      `Bedrijfsnaam: ${formData.get('company')||'Niet ingevuld'}`,
+      `E-mailadres: ${formData.get('email')||''}`,
+      `Telefoonnummer: ${formData.get('phone')||'Niet ingevuld'}`,
+      `Gezocht naar: ${services}`,
+      `Geschat budget: ${formData.get('budget')||'Niet ingevuld'}`,
+      `Gewenste deadline: ${formData.get('deadline')||'Niet ingevuld'}`,
+      '',
+      'Projectomschrijving:',
+      `${formData.get('message')||''}`
+    ].join('\n');
+    const status=contactForm.querySelector('.contact-form-status');
+    if(status) status.textContent='Je mailapp wordt geopend met je aanvraag ingevuld.';
+    window.location.href=`mailto:luypdesign@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+}
+
 const revealSection=document.querySelector('.intro');
 const revealTitle=document.querySelector('.reveal-title');
 
