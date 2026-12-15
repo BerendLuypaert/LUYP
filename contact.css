@@ -7,3 +7,4 @@
 @media(max-width:800px){.legal-footer{display:block;padding:30px 7%}.legal-footer-links{display:grid;gap:17px;justify-content:stretch;margin-top:27px}.legal-detail-body{bottom:auto;left:0;position:relative;right:auto;width:auto;margin-top:14px;max-height:none;padding:22px 18px}.legal-copyright{display:block}.legal-facts{grid-template-columns:minmax(0,1fr) minmax(0,45%)}.legal-facts dd{margin-left:10px}}
 
 .statement{align-items:center;justify-content:center;text-align:center}.statement p{max-width:900px}
+.legal-detail-close{background:transparent;border:0;color:#f7f3ed;cursor:pointer;font:300 28px/1 'DM Sans',sans-serif;padding:0;position:absolute;right:18px;top:17px}.legal-detail-close:hover{opacity:.65}.legal-detail-body h2{padding-right:30px}

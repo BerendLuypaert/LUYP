@@ -32,6 +32,12 @@ if(contactForm){
   });
 }
 
+document.querySelectorAll('.legal-detail-close').forEach((closeButton)=>{
+  closeButton.addEventListener('click',()=>{
+    closeButton.closest('.legal-detail')?.removeAttribute('open');
+  });
+});
+
 const revealSection=document.querySelector('.intro');
 const revealTitle=document.querySelector('.reveal-title');
 
