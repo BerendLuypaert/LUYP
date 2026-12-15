@@ -124,6 +124,9 @@
   mobileWindowTriggers.forEach((trigger) => {
     trigger.addEventListener('click', () => {
       const target = mobileWindows[trigger.dataset.openWindow];
+      const targetContent = target?.querySelector('.about-window-content');
+      if (targetContent) targetContent.scrollTop = 0;
+      if (target) target.scrollTop = 0;
       target?.classList.add('is-open');
       target?.setAttribute('aria-hidden', 'false');
     });
