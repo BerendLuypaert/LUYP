@@ -19,6 +19,7 @@
   const mobileWindowTriggers = [...document.querySelectorAll('[data-open-window]')];
   const mobileFakeSite = document.querySelector('.mobile-fake-site');
   const mobileBackTop = document.querySelector('.mobile-back-top');
+  const portfolioNavLink = document.querySelector('.nav a[href="#portfolio"]');
   const portfolioCarousel = portfolioWindow?.querySelector('.portfolio-carousel');
   const portfolioSlides = portfolioCarousel ? [...portfolioCarousel.querySelectorAll('.portfolio-slide')] : [];
   const portfolioPrev = portfolioCarousel?.querySelector('.portfolio-carousel-prev');
@@ -84,9 +85,16 @@
     faqWindow?.classList.remove('is-open');
     faqWindow?.setAttribute('aria-hidden', 'true');
   });
-  portfolioHotspot?.addEventListener('click', () => {
+  const openPortfolioWindow = () => {
     portfolioWindow?.classList.add('is-open');
     portfolioWindow?.setAttribute('aria-hidden', 'false');
+  };
+  portfolioHotspot?.addEventListener('click', openPortfolioWindow);
+  portfolioNavLink?.addEventListener('click', (event) => {
+    if (!window.matchMedia('(min-width: 801px)').matches) return;
+    event.preventDefault();
+    document.querySelector('#prijzen')?.scrollIntoView({behavior: 'smooth', block: 'start'});
+    window.setTimeout(openPortfolioWindow, 450);
   });
   closePortfolio?.addEventListener('click', () => {
     portfolioWindow?.classList.remove('is-open');
