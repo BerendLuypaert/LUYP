@@ -28,6 +28,20 @@
   const portfolioSlides = portfolioCarousel ? [...portfolioCarousel.querySelectorAll('.portfolio-slide')] : [];
   const portfolioPrev = portfolioCarousel?.querySelector('.portfolio-carousel-prev');
   const portfolioNext = portfolioCarousel?.querySelector('.portfolio-carousel-next');
+  if (window.matchMedia('(max-width: 800px)').matches) {
+    [aboutWindow, portfolioWindow, logoWindow, caseWindow, faqWindow].forEach((target) => {
+      if (target && target.parentElement !== document.body) document.body.appendChild(target);
+    });
+  }
+  const resetWindowViewport = (target) => {
+    const targetContent = target?.querySelector('.about-window-content');
+    if (targetContent) targetContent.scrollTop = 0;
+    if (target && window.matchMedia('(max-width: 800px)').matches) {
+      // Keep mobile windows outside the transformed/sticky scene so fixed positioning is viewport-based.
+      if (target.parentElement !== document.body) document.body.appendChild(target);
+      target.style.top = '4vh';
+    }
+  };
   if (!section) return;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const rotations = [-9, 7, -5];
@@ -74,6 +88,7 @@
   });
 
   const openAboutWindow = () => {
+    resetWindowViewport(aboutWindow);
     aboutWindow?.classList.add('is-open');
     aboutWindow?.setAttribute('aria-hidden', 'false');
   };
@@ -91,6 +106,7 @@
     aboutWindow?.setAttribute('aria-hidden', 'true');
   });
   faqHotspot?.addEventListener('click', () => {
+    resetWindowViewport(faqWindow);
     faqWindow?.classList.add('is-open');
     faqWindow?.setAttribute('aria-hidden', 'false');
   });
@@ -99,6 +115,7 @@
     faqWindow?.setAttribute('aria-hidden', 'true');
   });
   const openPortfolioWindow = () => {
+    resetWindowViewport(portfolioWindow);
     portfolioWindow?.classList.add('is-open');
     portfolioWindow?.setAttribute('aria-hidden', 'false');
   };
@@ -116,6 +133,7 @@
     portfolioWindow?.setAttribute('aria-hidden', 'true');
   });
   rebrandButton?.addEventListener('click', () => {
+    resetWindowViewport(caseWindow);
     caseWindow?.classList.add('is-open');
     caseWindow?.setAttribute('aria-hidden', 'false');
   });
@@ -124,8 +142,7 @@
     caseWindow?.setAttribute('aria-hidden', 'true');
   });
   logoButton?.addEventListener('click', () => {
-    const targetContent = logoWindow?.querySelector('.about-window-content');
-    if (targetContent) targetContent.scrollTop = 0;
+    resetWindowViewport(logoWindow);
     logoWindow?.classList.add('is-open');
     logoWindow?.setAttribute('aria-hidden', 'false');
   });
@@ -137,8 +154,7 @@
   mobileWindowTriggers.forEach((trigger) => {
     trigger.addEventListener('click', () => {
       const target = mobileWindows[trigger.dataset.openWindow];
-      const targetContent = target?.querySelector('.about-window-content');
-      if (targetContent) targetContent.scrollTop = 0;
+      resetWindowViewport(target);
       if (target) target.scrollTop = 0;
       target?.classList.add('is-open');
       target?.setAttribute('aria-hidden', 'false');
