@@ -16,6 +16,9 @@
   const rebrandButton = portfolioWindow?.querySelector('.portfolio-case-button');
   const caseWindow = document.querySelector('.case-window');
   const closeCase = caseWindow?.querySelector('.case-window-close');
+  const logoButton = portfolioWindow?.querySelector('.portfolio-logo-button');
+  const logoWindow = document.querySelector('.logo-window');
+  const closeLogo = logoWindow?.querySelector('.logo-window-close');
   const mobileWindowTriggers = [...document.querySelectorAll('[data-open-window]')];
   const mobileFakeSite = document.querySelector('.mobile-fake-site');
   const mobileBackTop = document.querySelector('.mobile-back-top');
@@ -120,6 +123,16 @@
     caseWindow?.classList.remove('is-open');
     caseWindow?.setAttribute('aria-hidden', 'true');
   });
+  logoButton?.addEventListener('click', () => {
+    const targetContent = logoWindow?.querySelector('.about-window-content');
+    if (targetContent) targetContent.scrollTop = 0;
+    logoWindow?.classList.add('is-open');
+    logoWindow?.setAttribute('aria-hidden', 'false');
+  });
+  closeLogo?.addEventListener('click', () => {
+    logoWindow?.classList.remove('is-open');
+    logoWindow?.setAttribute('aria-hidden', 'true');
+  });
   const mobileWindows = { about: aboutWindow, faq: faqWindow, portfolio: portfolioWindow };
   mobileWindowTriggers.forEach((trigger) => {
     trigger.addEventListener('click', () => {
@@ -168,6 +181,9 @@
     }
     if (event.key === 'Escape' && caseWindow?.classList.contains('is-open')) {
       closeCase?.click();
+    }
+    if (event.key === 'Escape' && logoWindow?.classList.contains('is-open')) {
+      closeLogo?.click();
     }
   });
 
