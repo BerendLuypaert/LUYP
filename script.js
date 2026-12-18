@@ -9,6 +9,10 @@ if(mobileLogoVideo&&window.matchMedia('(max-width:800px)').matches){
 
 const contactForm=document.querySelector('#contact-form');
 if(contactForm){
+  document.querySelectorAll('[data-select-service="LUYP Sprint"]').forEach((link)=>link.addEventListener('click',()=>{
+    const sprintOption=contactForm.querySelector('input[value="LUYP Sprint"]');
+    if(sprintOption) sprintOption.checked=true;
+  }));
   contactForm.addEventListener('submit',async(event)=>{
     event.preventDefault();
     const status=contactForm.querySelector('.contact-form-status');
