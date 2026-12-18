@@ -94,7 +94,11 @@
   };
   aboutHotspot?.addEventListener('click', openAboutWindow);
   aboutNavLink?.addEventListener('click', (event) => {
-    if (!window.matchMedia('(min-width: 801px)').matches) return;
+    if (!window.matchMedia('(min-width: 801px)').matches) {
+      event.preventDefault();
+      openAboutWindow();
+      return;
+    }
     event.preventDefault();
     const sectionTop = section.getBoundingClientRect().top + window.scrollY;
     const targetY = Math.max(sectionTop + 140, window.scrollY);
