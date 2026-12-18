@@ -19,9 +19,6 @@
   const logoButton = portfolioWindow?.querySelector('.portfolio-logo-button');
   const logoWindow = document.querySelector('.logo-window');
   const closeLogo = logoWindow?.querySelector('.logo-window-close');
-  const portfolioArchiveTrigger = document.querySelector('.legal-portfolio-link');
-  const portfolioArchive = document.querySelector('.portfolio-archive-window');
-  const closePortfolioArchive = portfolioArchive?.querySelector('.portfolio-archive-close');
   const mobileWindowTriggers = [...document.querySelectorAll('[data-open-window]')];
   const mobileFakeSite = document.querySelector('.mobile-fake-site');
   const mobileBackTop = document.querySelector('.mobile-back-top');
@@ -136,20 +133,6 @@
     logoWindow?.classList.remove('is-open');
     logoWindow?.setAttribute('aria-hidden', 'true');
   });
-  const openPortfolioArchive = () => {
-    const archiveContent = portfolioArchive?.querySelector('.portfolio-archive-content');
-    if (archiveContent) archiveContent.scrollTop = 0;
-    portfolioArchive?.classList.add('is-open');
-    portfolioArchive?.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('portfolio-archive-open');
-  };
-  const closePortfolioArchiveWindow = () => {
-    portfolioArchive?.classList.remove('is-open');
-    portfolioArchive?.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('portfolio-archive-open');
-  };
-  portfolioArchiveTrigger?.addEventListener('click', openPortfolioArchive);
-  closePortfolioArchive?.addEventListener('click', closePortfolioArchiveWindow);
   const mobileWindows = { about: aboutWindow, faq: faqWindow, portfolio: portfolioWindow };
   mobileWindowTriggers.forEach((trigger) => {
     trigger.addEventListener('click', () => {
@@ -201,9 +184,6 @@
     }
     if (event.key === 'Escape' && logoWindow?.classList.contains('is-open')) {
       closeLogo?.click();
-    }
-    if (event.key === 'Escape' && portfolioArchive?.classList.contains('is-open')) {
-      closePortfolioArchiveWindow();
     }
   });
 
