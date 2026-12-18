@@ -121,6 +121,6 @@
   .portfolio-window .portfolio-slide{position:relative!important;left:auto!important;top:auto!important;width:100%!important;min-height:0!important;padding:10px!important;transform:none!important;filter:none!important}
   .portfolio-window .portfolio-slide.is-active{display:block!important;visibility:visible!important;opacity:1!important}
   .portfolio-window .portfolio-slide:not(.is-active){display:none!important;visibility:hidden!important;opacity:0!important}
-  .portfolio-window .portfolio-slide.is-active .portfolio-browser-preview{display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/10!important;min-height:0!important}
+  .portfolio-window .portfolio-slide.is-active .portfolio-browser-preview{display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;min-height:0!important}
   .portfolio-window .portfolio-slide.is-active .portfolio-browser-preview iframe{display:block!important;width:200%!important;height:200%!important;transform:scale(.5)!important;transform-origin:top left!important;pointer-events:auto!important}
 }
