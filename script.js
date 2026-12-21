@@ -1,10 +1,19 @@
 const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.nav');if(toggle){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',open)})}if(nav){nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');toggle?.setAttribute('aria-expanded','false')}))}
 
 const mobileLogoVideo=document.querySelector('.logo-loader-video');
-if(mobileLogoVideo&&window.matchMedia('(max-width:800px)').matches){
-  const startMobileLogo=()=>{mobileLogoVideo.muted=true;mobileLogoVideo.setAttribute('muted','');mobileLogoVideo.setAttribute('playsinline','');const playAttempt=mobileLogoVideo.play();if(playAttempt?.catch)playAttempt.catch(()=>{});};
-  startMobileLogo();
-  document.addEventListener('touchstart',startMobileLogo,{once:true,passive:true});
+if(mobileLogoVideo){
+  const isMobileLogo=window.matchMedia('(max-width:800px)').matches;
+  if(isMobileLogo){
+    /* The mobile poster is the animated fallback. Remove the video entirely
+       so iOS neither shows a play affordance nor downloads the MP4. */
+    mobileLogoVideo.remove();
+  }else{
+    const source=document.createElement('source');
+    source.src=mobileLogoVideo.dataset.logoSrc;
+    source.type='video/mp4';
+    mobileLogoVideo.appendChild(source);
+    mobileLogoVideo.load();
+  }
 }
 
 const cookieConsent=(()=>{
