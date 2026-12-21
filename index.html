@@ -456,6 +456,7 @@
             <h2>Privacyverklaring</h2>
             <p>LUYP verwerkt alleen persoonsgegevens die je zelf verstrekt, bijvoorbeeld wanneer je contact opneemt of een projectaanvraag indient. Het gaat onder andere om je naam, bedrijfsnaam, e-mailadres, telefoonnummer en projectinformatie.</p>
             <p>Deze gegevens worden uitsluitend gebruikt om je aanvraag te behandelen, contact te onderhouden en afspraken rond je project op te volgen. LUYP verkoopt je gegevens niet en deelt ze niet met derden, behalve wanneer dat nodig is om een afgesproken dienst uit te voeren of wanneer de wet dit vereist.</p>
+            <p>Met jouw toestemming gebruikt LUYP Google Analytics 4 om anonieme statistieken over het websitegebruik te bekijken, zoals bezochte pagina’s en globale gebruikspatronen. Deze analytische cookies worden alleen geplaatst nadat je ze hebt geaccepteerd. Je kan je keuze altijd aanpassen via de cookie-instellingen.</p>
             <p>Je kan altijd vragen om je gegevens in te zien, te laten verbeteren of te laten verwijderen via <a href="mailto:luypdesign@gmail.com">luypdesign@gmail.com</a>.</p>
           </div>
         </details>
@@ -486,7 +487,24 @@
       </div>
     </footer>
   </div>
-  <script src="script.js?v=sprint-selection-1"></script>
+  <div id="cookie-consent" class="cookie-consent" role="dialog" aria-label="Cookie-instellingen" aria-live="polite" hidden>
+    <div class="cookie-consent-copy">
+      <p class="cookie-consent-kicker">Privacy eerst</p>
+      <h2>Jij kiest wat we meten.</h2>
+      <p>LUYP gebruikt Google Analytics alleen om anoniem te begrijpen welke delen van de website beter kunnen. Er worden geen analytische cookies geplaatst zonder jouw toestemming.</p>
+    </div>
+    <div class="cookie-consent-actions">
+      <button class="cookie-button cookie-button-primary" type="button" data-cookie-accept>Accepteren</button>
+      <button class="cookie-button cookie-button-secondary" type="button" data-cookie-settings>Cookie-instellingen</button>
+      <button class="cookie-button cookie-button-quiet" type="button" data-cookie-reject>Weigeren</button>
+    </div>
+    <div class="cookie-consent-settings" data-cookie-settings-panel hidden>
+      <div><strong>Analytische cookies</strong><span>Google Analytics 4 — anonieme statistieken over websitegebruik.</span></div>
+      <label class="cookie-switch"><input type="checkbox" data-cookie-analytics /><span aria-hidden="true"></span><b>Toestaan</b></label>
+      <button class="cookie-button cookie-button-primary" type="button" data-cookie-save>Keuze opslaan</button>
+    </div>
+  </div>
+  <script src="script.js?v=ga4-consent-1"></script>
   <script src="services-motion.js?v=panther-hover-2"></script>
   <script src="pricing-motion.js?v=mobile-nav-about-1"></script>
 </body>

@@ -7,6 +7,39 @@ if(mobileLogoVideo&&window.matchMedia('(max-width:800px)').matches){
   document.addEventListener('touchstart',startMobileLogo,{once:true,passive:true});
 }
 
+const cookieConsent=(()=>{
+  const banner=document.querySelector('#cookie-consent');
+  if(!banner)return null;
+  const storageKey='luyp_cookie_consent';
+  const gaId='G-SRLM920NZW';
+  const settingsPanel=banner.querySelector('[data-cookie-settings-panel]');
+  const analyticsToggle=banner.querySelector('[data-cookie-analytics]');
+  const readChoice=()=>{try{return localStorage.getItem(storageKey)}catch(error){return null}};
+  const saveChoice=(choice)=>{try{localStorage.setItem(storageKey,choice)}catch(error){}};
+  const hide=()=>{banner.hidden=true;settingsPanel.hidden=true};
+  const loadAnalytics=()=>{
+    if(window.__luypAnalyticsLoaded)return;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments)};
+    window.gtag('js',new Date());
+    window.gtag('config',gaId,{anonymize_ip:true,send_page_view:true});
+    const script=document.createElement('script');
+    script.async=true;
+    script.src=`https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+    document.head.appendChild(script);
+    window.__luypAnalyticsLoaded=true;
+  };
+  const applyChoice=(choice)=>{saveChoice(choice);if(choice==='accepted')loadAnalytics();hide()};
+  banner.querySelector('[data-cookie-accept]')?.addEventListener('click',()=>applyChoice('accepted'));
+  banner.querySelector('[data-cookie-reject]')?.addEventListener('click',()=>applyChoice('rejected'));
+  banner.querySelector('[data-cookie-settings]')?.addEventListener('click',()=>{settingsPanel.hidden=!settingsPanel.hidden;analyticsToggle.checked=readChoice()==='accepted'});
+  banner.querySelector('[data-cookie-save]')?.addEventListener('click',()=>applyChoice(analyticsToggle.checked?'accepted':'rejected'));
+  const choice=readChoice();
+  if(choice==='accepted')loadAnalytics();
+  if(!choice)banner.hidden=false;
+  return {loadAnalytics};
+})();
+
 const contactForm=document.querySelector('#contact-form');
 if(contactForm){
   document.querySelectorAll('[data-select-service="LUYP Sprint"]').forEach((link)=>link.addEventListener('click',()=>{
