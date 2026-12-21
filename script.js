@@ -30,10 +30,11 @@ const cookieConsent=(()=>{
     window.__luypAnalyticsLoaded=true;
   };
   const applyChoice=(choice)=>{saveChoice(choice);if(choice==='accepted')loadAnalytics();hide()};
-  banner.querySelector('[data-cookie-accept]')?.addEventListener('click',()=>applyChoice('accepted'));
-  banner.querySelector('[data-cookie-reject]')?.addEventListener('click',()=>applyChoice('rejected'));
-  banner.querySelector('[data-cookie-settings]')?.addEventListener('click',()=>{settingsPanel.hidden=!settingsPanel.hidden;analyticsToggle.checked=readChoice()==='accepted'});
-  banner.querySelector('[data-cookie-save]')?.addEventListener('click',()=>applyChoice(analyticsToggle.checked?'accepted':'rejected'));
+  const consentAction=(handler)=>(event)=>{event.preventDefault();event.stopPropagation();handler()};
+  banner.querySelector('[data-cookie-accept]')?.addEventListener('click',consentAction(()=>applyChoice('accepted')));
+  banner.querySelector('[data-cookie-reject]')?.addEventListener('click',consentAction(()=>applyChoice('rejected')));
+  banner.querySelector('[data-cookie-settings]')?.addEventListener('click',consentAction(()=>{settingsPanel.hidden=!settingsPanel.hidden;analyticsToggle.checked=readChoice()==='accepted'}));
+  banner.querySelector('[data-cookie-save]')?.addEventListener('click',consentAction(()=>applyChoice(analyticsToggle.checked?'accepted':'rejected')));
   const choice=readChoice();
   if(choice==='accepted')loadAnalytics();
   if(!choice)banner.hidden=false;
