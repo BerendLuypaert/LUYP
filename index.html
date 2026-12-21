@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=desktop-hero-device-2" />
+  <link rel="stylesheet" href="styles.css?v=mobile-logo-fix-1" />
   <link rel="stylesheet" href="services-motion.css?v=panther-hover-7" />
-  <link rel="stylesheet" href="pricing-motion.css?v=cta-overlap-fix-1" />
+  <link rel="stylesheet" href="pricing-motion.css?v=mobile-logo-fix-1" />
   <link rel="stylesheet" href="contact.css?v=ga4-consent-fix-1" />
 </head>
 <body>
@@ -24,7 +24,10 @@
     </div>
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="LUYP home">
-        <span class="logo-crop"><video class="logo-loader-video" autoplay muted playsinline preload="auto" poster="Minimalistisch LUYP-pantherlogo.png" aria-label="LUYP logo"><source src="loading-video.mp4" type="video/mp4" /></video></span>
+        <span class="logo-crop">
+          <video class="logo-loader-video" autoplay muted playsinline webkit-playsinline disablepictureinpicture controlslist="nodownload nofullscreen noremoteplayback" preload="auto" poster="Minimalistisch LUYP-pantherlogo.png" aria-label="LUYP logo"><source src="loading-video.mp4" type="video/mp4" /></video>
+          <img class="mobile-logo-fallback" src="Minimalistisch LUYP-pantherlogo.png" alt="LUYP logo" />
+        </span>
       </a>
       <button class="menu-toggle" aria-label="Menu openen" aria-expanded="false"><span></span><span></span></button>
       <nav class="nav" aria-label="Hoofdnavigatie">
