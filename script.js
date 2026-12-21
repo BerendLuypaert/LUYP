@@ -2,18 +2,13 @@ const toggle=document.querySelector('.menu-toggle');const nav=document.querySele
 
 const mobileLogoVideo=document.querySelector('.logo-loader-video');
 if(mobileLogoVideo){
-  const isMobileLogo=window.matchMedia('(max-width:800px)').matches;
-  if(isMobileLogo){
-    /* The mobile poster is the animated fallback. Remove the video entirely
-       so iOS neither shows a play affordance nor downloads the MP4. */
-    mobileLogoVideo.remove();
-  }else{
-    const source=document.createElement('source');
-    source.src=mobileLogoVideo.dataset.logoSrc;
-    source.type='video/mp4';
-    mobileLogoVideo.appendChild(source);
-    mobileLogoVideo.load();
-  }
+  mobileLogoVideo.muted=true;
+  mobileLogoVideo.setAttribute('muted','');
+  mobileLogoVideo.setAttribute('playsinline','');
+  mobileLogoVideo.setAttribute('webkit-playsinline','');
+  const playLogo=()=>{const playAttempt=mobileLogoVideo.play();if(playAttempt?.catch)playAttempt.catch(()=>{});};
+  playLogo();
+  document.addEventListener('touchstart',playLogo,{once:true,passive:true});
 }
 
 const cookieConsent=(()=>{

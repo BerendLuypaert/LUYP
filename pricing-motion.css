@@ -126,13 +126,3 @@
 }
 .desktop-stage{margin-bottom:0!important}.pricing-cta{position:relative;z-index:50!important;isolation:isolate;background:var(--cream)!important;overflow:clip}
 
-/* iOS can show a native play affordance when a video cannot autoplay. The
-   mobile mark uses a CSS-animated poster instead, so the logo never exposes
-   browser controls while the desktop video remains unchanged. */
-.mobile-logo-fallback{display:none}
-@media(max-width:800px){
-  .logo-loader-video{display:none!important}
-  .mobile-logo-fallback{display:block!important;position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:center!important;transform-origin:center!important;animation:luyp-mobile-logo-drift 2.8s ease-in-out infinite alternate;pointer-events:none}
-}
-@keyframes luyp-mobile-logo-drift{0%{transform:translate3d(-2px,0,0) scale(1)}100%{transform:translate3d(2px,-1px,0) scale(1.035)}}
-@media(prefers-reduced-motion:reduce){.mobile-logo-fallback{animation:none}}
