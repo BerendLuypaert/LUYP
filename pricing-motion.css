@@ -124,3 +124,4 @@
   .portfolio-window .portfolio-slide.is-active .portfolio-browser-preview{display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;min-height:0!important}
   .portfolio-window .portfolio-slide.is-active .portfolio-browser-preview iframe{display:block!important;width:200%!important;height:200%!important;transform:scale(.5)!important;transform-origin:top left!important;pointer-events:auto!important}
 }
+.desktop-stage{margin-bottom:0!important}.pricing-cta{position:relative;z-index:50!important;isolation:isolate;background:var(--cream)!important;overflow:clip}
