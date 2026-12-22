@@ -33,6 +33,7 @@ const cookieConsent=(()=>{
     document.head.appendChild(script);
     window.__luypAnalyticsLoaded=true;
   };
+  window.luypTrack=(eventName,parameters={})=>{if(typeof window.gtag==='function')window.gtag('event',eventName,parameters)};
   const applyChoice=(choice)=>{saveChoice(choice);if(choice==='accepted')loadAnalytics();hide()};
   const consentAction=(handler)=>(event)=>{event.preventDefault();event.stopPropagation();handler()};
   banner.querySelector('[data-cookie-accept]')?.addEventListener('click',consentAction(()=>applyChoice('accepted')));
@@ -61,6 +62,7 @@ if(contactForm){
       const response=await fetch(contactForm.action,{method:'POST',body:new FormData(contactForm),headers:{Accept:'application/json'}});
       if(!response.ok) throw new Error('Formspree request failed');
       contactForm.reset();
+      window.luypTrack?.('contact_form_success',{event_category:'lead',event_label:'contactformulier'});
       if(status) status.textContent='Bedankt — je aanvraag is goed aangekomen. Ik neem zo snel mogelijk contact met je op.';
     }catch(error){
       if(status) status.textContent='Er ging iets mis bij het versturen. Probeer opnieuw of mail rechtstreeks naar luypdesign@gmail.com.';
@@ -69,6 +71,16 @@ if(contactForm){
     }
   });
 }
+
+document.addEventListener('click',(event)=>{
+  const link=event.target.closest?.('a');
+  if(!link)return;
+  const href=link.getAttribute('href')||'';
+  if(href.startsWith('mailto:'))window.luypTrack?.('email_click',{event_category:'contact',event_label:href.split('?')[0]});
+  if(href.includes('#contact'))window.luypTrack?.('contact_click',{event_category:'lead',event_label:link.textContent.trim().slice(0,80)});
+  if(href.includes('#portfolio')||href.includes('portfolio'))window.luypTrack?.('portfolio_click',{event_category:'portfolio',event_label:link.textContent.trim().slice(0,80)});
+  if(link.matches('[data-select-service="LUYP Sprint"]'))window.luypTrack?.('sprint_interest',{event_category:'lead',event_label:'LUYP Sprint'});
+});
 
 document.querySelectorAll('.legal-detail-close').forEach((closeButton)=>{
   closeButton.addEventListener('click',()=>{
